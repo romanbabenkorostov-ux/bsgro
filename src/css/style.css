@@ -439,7 +439,7 @@ footer .copy { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 2rem
 
   /* Убрать обрезку для card-таблиц */
   .table-bsgro { overflow: visible; box-shadow: none; border-radius: 0; }
-  .table-responsive { overflow: visible; }
+  .table-responsive { overflow-x: auto; }
 }
 
 @media (max-width: 575px) {

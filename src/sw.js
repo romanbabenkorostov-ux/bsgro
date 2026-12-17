@@ -1,5 +1,5 @@
 // Центр компетенций БСГРО / BSGRO — Service Worker — PWA offline support
-const CACHE_NAME = 'bsgro-v2';
+const CACHE_NAME = 'bsgro-v3';
 const STATIC_ASSETS = [
   '/',
   '/css/style.css',
