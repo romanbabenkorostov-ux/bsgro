@@ -9,6 +9,11 @@
       <a class="navbar-brand" href="/"><img src="/assets/logo.png" alt="Центр компетенций БСГРО / BSGRO" loading="lazy"></a>
     {% endif %}
 
+    <div class="lang-switch ms-auto order-lg-last text-nowrap">
+      {% for code in site.langs %}
+        <a hreflang="{{ code | lower }}" lang="{{ code | lower }}" href="{% if code != 'RU' %}/{{ code | lower }}{% endif %}{{ page.url }}{% if code == 'RU' and page.url == '/' %}?lang=ru{% endif %}">{{ code }}</a>
+      {% endfor %}
+    </div>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent" aria-label="Навигация">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -62,19 +67,6 @@
           {% endfor %}
         {% endif %}
       </ul>
-
-      {# --- Language switch --- #}
-      <div class="lang-switch d-none d-lg-block">
-        {% for lang in site.langs %}
-          {% if lang == site.activeLang %}
-            <span class="active-lang">{{ lang }}</span>
-          {% else %}
-            <span class="disabled-lang">{{ lang }}</span>
-          {% endif %}
-          {% if not loop.last %} | {% endif %}
-        {% endfor %}
-      </div>
-
     </div>
   </div>
 </nav>

@@ -2,22 +2,22 @@
   "meta": {
     "schemaVersion": "3.0",
     "periodStart": "2026-01",
-    "periodEnd": "2026-09",
-    "retrievedAt": "2026-10-09",
-    "lastAvailablePoint": "2026-08-29",
+    "periodEnd": "2026-12",
+    "retrievedAt": "2026-12-17",
+    "lastAvailablePoint": "2026-10-31",
     "status": "partial_sourced_multi_series_collection",
-    "september2026Note": "Данные за сентябрь 2026 не получены. Месяц отсутствует в наблюдениях и не считается нулём.",
     "rules": [
       "Do not splice farm-gate, local commercial, and FOB export prices into one line.",
       "Do not present commercial quotes as IMF data.",
-      "Do not interpret missing September price as zero.",
+      "Missing observations are not zero.",
       "Derived monthly means are not new independent measurements.",
       "Pride table unit must be confirmed before normalization or publication as USD/bushel.",
       "Quarantined YCharts values must not be silently rescaled.",
       "No seed, FAO proxy, interpolation, or extrapolation used."
     ],
     "derivedFromFile": "sorghum_prices_sourced_2021-2026-09.json (схема 2.0)",
-    "chartPeriodNote": "Ось графика начинается с 2026-01; значения ряда NASS до 2026-01 вынесены в таблицу под графиком."
+    "chartPeriodNote": "Ось графика начинается с 2026-01; значения ряда NASS до 2026-01 вынесены в таблицу под графиком.",
+    "coverageNote": "Сентябрь представлен тремя котировками Texas FOB, октябрь пятью. За ноябрь и декабрь подтверждённых наблюдений нет."
   },
   "sources": [
     {
@@ -28,7 +28,7 @@
       "type": "commercial_indicative_quotes",
       "taken": "Недельные индикативные котировки Texas FOB (колонка Mid), USD/т; на их основе посчитано месячное среднее",
       "citation": "web:88",
-      "lastUpdated": "2026-09-03",
+      "lastUpdated": "2026-11-01",
       "caveat": "Indicative weekly mids; explicitly not confirmed trades or firm offers."
     },
     {
@@ -80,6 +80,51 @@
       "citation": "web:45",
       "caveat": "Published unit USD/mt and numeric scale require independent verification; do not multiply by an assumed factor.",
       "declaredOriginalSource": "IMF Primary Commodity Prices"
+    },
+    {
+      "id": "nass_2026_03",
+      "name": "USDA NASS - Agricultural Prices 2026-03-31",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/795838/agpr0326.pdf",
+      "locator": "Page 6, Sorghum grain, USD/cwt",
+      "type": "official_statistics",
+      "taken": "USDA NASS · 2026-01, 2026-02 · USD/cwt",
+      "publishedAt": "2026-03-31"
+    },
+    {
+      "id": "nass_2026_07",
+      "name": "USDA NASS - Agricultural Prices 2026-07-31",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/795998/agpr0726.pdf",
+      "locator": "Page 7, Sorghum grain, USD/cwt",
+      "type": "official_statistics",
+      "taken": "USDA NASS · 2026-05 · USD/cwt",
+      "publishedAt": "2026-07-31"
+    },
+    {
+      "id": "nass_2026_08",
+      "name": "USDA NASS - Agricultural Prices 2026-08-31",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/796040/agpr0826.pdf",
+      "locator": "Page 8, Sorghum grain, USD/cwt",
+      "type": "official_statistics",
+      "taken": "USDA NASS · 2026-06, 2026-07 · USD/cwt",
+      "publishedAt": "2026-08-31"
+    },
+    {
+      "id": "nass_2026_10",
+      "name": "USDA NASS - Agricultural Prices 2026-10-30",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/796128/agpr1026.pdf",
+      "locator": "Page 7, Sorghum grain, USD/cwt",
+      "type": "official_statistics",
+      "taken": "USDA NASS · 2026-08 · USD/cwt",
+      "publishedAt": "2026-10-30"
+    },
+    {
+      "id": "nass_2026_11",
+      "name": "USDA NASS - Agricultural Prices 2026-11-30",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/796170/agpr1126.pdf",
+      "locator": "Page 7, Sorghum grain, USD/cwt",
+      "type": "official_statistics",
+      "taken": "USDA NASS · 2026-09, 2026-10 · USD/cwt",
+      "publishedAt": "2026-11-30"
     }
   ],
   "series": [
@@ -307,6 +352,62 @@
           "status": "indicative_quote_not_transaction",
           "sourceId": "most_agro",
           "sourceUrl": "https://most-agro.com/prices/history/ref-sorghum-texas"
+        },
+        {
+          "date": "2026-09-05",
+          "value": 267.5,
+          "status": "indicative_quote_not_transaction",
+          "sourceId": "most_agro",
+          "sourceUrl": "https://most-agro.com/prices/history/ref-sorghum-texas"
+        },
+        {
+          "date": "2026-09-19",
+          "value": 272.5,
+          "status": "indicative_quote_not_transaction",
+          "sourceId": "most_agro",
+          "sourceUrl": "https://most-agro.com/prices/history/ref-sorghum-texas"
+        },
+        {
+          "date": "2026-09-26",
+          "value": 267.5,
+          "status": "indicative_quote_not_transaction",
+          "sourceId": "most_agro",
+          "sourceUrl": "https://most-agro.com/prices/history/ref-sorghum-texas"
+        },
+        {
+          "date": "2026-10-03",
+          "value": 257.5,
+          "status": "indicative_quote_not_transaction",
+          "sourceId": "most_agro",
+          "sourceUrl": "https://most-agro.com/prices/history/ref-sorghum-texas"
+        },
+        {
+          "date": "2026-10-10",
+          "value": 259.5,
+          "status": "indicative_quote_not_transaction",
+          "sourceId": "most_agro",
+          "sourceUrl": "https://most-agro.com/prices/history/ref-sorghum-texas"
+        },
+        {
+          "date": "2026-10-17",
+          "value": 252.5,
+          "status": "indicative_quote_not_transaction",
+          "sourceId": "most_agro",
+          "sourceUrl": "https://most-agro.com/prices/history/ref-sorghum-texas"
+        },
+        {
+          "date": "2026-10-24",
+          "value": 245.5,
+          "status": "indicative_quote_not_transaction",
+          "sourceId": "most_agro",
+          "sourceUrl": "https://most-agro.com/prices/history/ref-sorghum-texas"
+        },
+        {
+          "date": "2026-10-31",
+          "value": 234,
+          "status": "indicative_quote_not_transaction",
+          "sourceId": "most_agro",
+          "sourceUrl": "https://most-agro.com/prices/history/ref-sorghum-texas"
         }
       ]
     },
@@ -437,6 +538,36 @@
           "status": "derived_from_published_indicative_quotes",
           "sourceId": "most_agro",
           "sourceUrl": "https://most-agro.com/prices/history/ref-sorghum-texas"
+        },
+        {
+          "period": "2026-09",
+          "value": 269.167,
+          "measurementCount": 3,
+          "inputDates": [
+            "2026-09-05",
+            "2026-09-19",
+            "2026-09-26"
+          ],
+          "method": "arithmetic_mean_of_available_weekly_mids_not_daily_monthly_average",
+          "status": "derived_from_published_indicative_quotes",
+          "sourceId": "most_agro",
+          "sourceUrl": "https://most-agro.com/prices/history/ref-sorghum-texas"
+        },
+        {
+          "period": "2026-10",
+          "value": 249.8,
+          "measurementCount": 5,
+          "inputDates": [
+            "2026-10-03",
+            "2026-10-10",
+            "2026-10-17",
+            "2026-10-24",
+            "2026-10-31"
+          ],
+          "method": "arithmetic_mean_of_available_weekly_mids_not_daily_monthly_average",
+          "status": "derived_from_published_indicative_quotes",
+          "sourceId": "most_agro",
+          "sourceUrl": "https://most-agro.com/prices/history/ref-sorghum-texas"
         }
       ]
     },
@@ -446,7 +577,7 @@
       "unit": "USD/т (метрическая тонна), пересчёт из USD/cwt",
       "frequency": "monthly",
       "kind": "source",
-      "description": "Месячные цены, полученные фермерами США за зерно сорго; это не FOB-экспортная цена. Показаны только месяцы, опубликованные в двух выпусках NASS.",
+      "description": "Месячная цена зернового сорго у производителей США по USDA NASS. Это отдельный ряд без экспортной логистики.",
       "observations": [
         {
           "period": "2024-12",
@@ -493,6 +624,28 @@
           "sourcePage": 7
         },
         {
+          "period": "2026-01",
+          "value": 137.348,
+          "originalValue": 6.23,
+          "originalUnit": "USD/cwt",
+          "normalizationMethod": "value * 1000 / (100 * 0.45359237); arithmetic unit conversion only",
+          "status": "official_published_estimate_at_source_vintage",
+          "sourceId": "nass_2026_03",
+          "sourceUrl": "https://esmis.nal.usda.gov/sites/default/release-files/795838/agpr0326.pdf",
+          "sourcePage": 6
+        },
+        {
+          "period": "2026-02",
+          "value": 142.419,
+          "originalValue": 6.46,
+          "originalUnit": "USD/cwt",
+          "normalizationMethod": "value * 1000 / (100 * 0.45359237); arithmetic unit conversion only",
+          "status": "official_published_estimate_at_source_vintage",
+          "sourceId": "nass_2026_03",
+          "sourceUrl": "https://esmis.nal.usda.gov/sites/default/release-files/795838/agpr0326.pdf",
+          "sourcePage": 6
+        },
+        {
           "period": "2026-03",
           "value": 152.78,
           "originalValue": 6.93,
@@ -512,6 +665,72 @@
           "status": "official_published_estimate_at_source_vintage",
           "sourceId": "nass_may26",
           "sourceUrl": "https://www.nass.usda.gov/Publications/Todays_Reports/reports/agpr0526.pdf",
+          "sourcePage": 7
+        },
+        {
+          "period": "2026-05",
+          "value": 165.347,
+          "originalValue": 7.5,
+          "originalUnit": "USD/cwt",
+          "normalizationMethod": "value * 1000 / (100 * 0.45359237); arithmetic unit conversion only",
+          "status": "official_published_estimate_at_source_vintage",
+          "sourceId": "nass_2026_07",
+          "sourceUrl": "https://esmis.nal.usda.gov/sites/default/release-files/795998/agpr0726.pdf",
+          "sourcePage": 7
+        },
+        {
+          "period": "2026-06",
+          "value": 175.267,
+          "originalValue": 7.95,
+          "originalUnit": "USD/cwt",
+          "normalizationMethod": "value * 1000 / (100 * 0.45359237); arithmetic unit conversion only",
+          "status": "official_published_estimate_at_source_vintage",
+          "sourceId": "nass_2026_08",
+          "sourceUrl": "https://esmis.nal.usda.gov/sites/default/release-files/796040/agpr0826.pdf",
+          "sourcePage": 8
+        },
+        {
+          "period": "2026-07",
+          "value": 176.811,
+          "originalValue": 8.02,
+          "originalUnit": "USD/cwt",
+          "normalizationMethod": "value * 1000 / (100 * 0.45359237); arithmetic unit conversion only",
+          "status": "official_published_estimate_at_source_vintage",
+          "sourceId": "nass_2026_08",
+          "sourceUrl": "https://esmis.nal.usda.gov/sites/default/release-files/796040/agpr0826.pdf",
+          "sourcePage": 8
+        },
+        {
+          "period": "2026-08",
+          "value": 169.756,
+          "originalValue": 7.7,
+          "originalUnit": "USD/cwt",
+          "normalizationMethod": "value * 1000 / (100 * 0.45359237); arithmetic unit conversion only",
+          "status": "official_published_estimate_at_source_vintage",
+          "sourceId": "nass_2026_10",
+          "sourceUrl": "https://esmis.nal.usda.gov/sites/default/release-files/796128/agpr1026.pdf",
+          "sourcePage": 7
+        },
+        {
+          "period": "2026-09",
+          "value": 178.354,
+          "originalValue": 8.09,
+          "originalUnit": "USD/cwt",
+          "normalizationMethod": "value * 1000 / (100 * 0.45359237); arithmetic unit conversion only",
+          "status": "official_published_estimate_at_source_vintage",
+          "sourceId": "nass_2026_11",
+          "sourceUrl": "https://esmis.nal.usda.gov/sites/default/release-files/796170/agpr1126.pdf",
+          "sourcePage": 7
+        },
+        {
+          "period": "2026-10",
+          "value": 158.953,
+          "originalValue": 7.21,
+          "originalUnit": "USD/cwt",
+          "normalizationMethod": "value * 1000 / (100 * 0.45359237); arithmetic unit conversion only",
+          "status": "official_published_estimate_at_source_vintage",
+          "sourceId": "nass_2026_11",
+          "sourceUrl": "https://esmis.nal.usda.gov/sites/default/release-files/796170/agpr1126.pdf",
           "sourcePage": 7
         }
       ]

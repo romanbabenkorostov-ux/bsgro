@@ -4,10 +4,12 @@
   "description": "BSGRO — Центр компетенций: сахарное сорго, сорговый сироп, Ростовская область",
   "scripts": {
     "dev": "npx @11ty/eleventy --serve --port=8080",
-    "build": "npx @11ty/eleventy",
+    "build": "npx @11ty/eleventy && node scripts/check-locales.cjs",
     "clean": "rm -rf _site"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.5"
+    "@11ty/eleventy": "^3.1.5",
+    "dom-serializer": "1.4.1",
+    "htmlparser2": "7.2.0"
   }
 }

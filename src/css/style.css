@@ -58,8 +58,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 .nav-link:hover, .nav-link.active { color: var(--clr-green) !important; }
 .lang-switch { font-size: 0.78rem; font-weight: 700; color: var(--clr-muted); }
-.lang-switch .active-lang { color: var(--clr-green); border-bottom: 2px solid var(--clr-green); }
-.lang-switch .disabled-lang { color: #ccc; cursor: default; }
+.lang-switch a { display:inline-block; padding:.55rem .3rem; color:#0d3b66; }
+.lang-switch a[aria-current], .lang-switch a:hover { color:#23652b; text-decoration:underline; text-underline-offset:.25rem; }
+
 
 /* ===== HERO ===== */
 .hero {

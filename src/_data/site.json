@@ -21,6 +21,5 @@
     "imageSmall": "assets/qr-vcard-sm.png"
   },
 
-  "langs": ["RU", "EN", "ES"],
-  "activeLang": "RU"
+  "langs": ["RU", "EN", "ES"]
 }

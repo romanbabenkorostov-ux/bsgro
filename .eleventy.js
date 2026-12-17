@@ -23,6 +23,9 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/manifest.json": "manifest.json" });
   eleventyConfig.addPassthroughCopy({ "src/sw.js": "sw.js" });
 
+  eleventyConfig.on("eleventy.after", require("./scripts/localize.cjs"));
+  eleventyConfig.addWatchTarget("locales");
+
   // --- Watch targets (для dev-сервера) ---
   eleventyConfig.addWatchTarget("src/css/");
   eleventyConfig.addWatchTarget("src/js/");

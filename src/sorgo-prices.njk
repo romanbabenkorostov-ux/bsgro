@@ -2,7 +2,7 @@
 layout: base.njk
 pageId: "sorgo-prices"
 pageTitle: "BSGRO — Цены на сорго: Texas FOB и США (фермеры)"
-pageDescription: "Цены на сорго по задокументированным источникам: Texas FOB (индикативные недельные котировки), США — цена фермерам (USDA NASS). Период до сентября 2026, последняя доступная точка — 2026-08-29."
+pageDescription: "Цены на сорго в 2026 году по MOST Agro и USDA NASS. Недельные котировки Texas FOB и месячные цены у производителей США по октябрь включительно."
 pageKeywords: "сорго, цены, Texas FOB, USDA NASS, график, сельское хозяйство, USD, метрическая тонна"
 footerGroup: "sorgo"
 permalink: "/sorgo-prices/"
@@ -45,7 +45,7 @@ permalink: "/sorgo-prices/"
 
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
       <span id="chartPeriod" class="text-muted small"></span>
-      <span class="small" style="color:var(--clr-terra);"><i class="bi bi-exclamation-circle me-1"></i>Данные за сентябрь 2026 не получены</span>
+      <span class="small" style="color:var(--clr-terra);"><i class="bi bi-exclamation-circle me-1"></i>Нет наблюдений за ноябрь и декабрь</span>
     </div>
 
     <div class="card-custom p-3 p-md-4" style="border-top:4px solid var(--clr-green); position:relative;">
@@ -115,7 +115,7 @@ permalink: "/sorgo-prices/"
       <ul class="mt-2">
         {% for r in sorghumPrices.meta.rules %}<li>{{ r }}</li>{% endfor %}
       </ul>
-      <p class="text-muted">Выгрузка: {{ sorghumPrices.meta.retrievedAt }}. {{ sorghumPrices.meta.september2026Note }}</p>
+      <p class="text-muted">Выгрузка: {{ sorghumPrices.meta.retrievedAt }}. {{ sorghumPrices.meta.coverageNote }}</p>
     </details>
 
     <div class="mt-4 text-center">
@@ -133,7 +133,7 @@ permalink: "/sorgo-prices/"
   var DATA = {{ sorghumPrices | dump | safe }};
   var DAY = 86400000;
   var START = DATA.meta.periodStart; // '2026-01'
-  var X_MIN = Date.UTC(+START.split('-')[0], +START.split('-')[1] - 1, 1), X_MAX = Date.UTC(2026, 9, 1); // 2026-01 … конец 2026-09
+  var X_MIN = Date.UTC(+START.split('-')[0], +START.split('-')[1] - 1, 1), X_MAX = Date.UTC(+DATA.meta.periodEnd.slice(0,4), +DATA.meta.periodEnd.slice(5), 1);
   function inRange(o) { return (o.date || o.period).slice(0, 7) >= START; }
   var MONTHS = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
   var STYLE = {
@@ -168,17 +168,17 @@ permalink: "/sorgo-prices/"
     return o.period;
   }
 
-  /* Подпись «нет данных» над сентябрём 2026 */
-  var septPlugin = {
-    id: 'septNoData',
+  /* Подпись «нет данных» для месяцев без цен */
+  var gapPlugin = {
+    id: 'missingMonths',
     beforeDatasetsDraw: function (chart) {
       var x = chart.scales.x, a = chart.chartArea, c = chart.ctx;
-      var x1 = x.getPixelForValue(Date.UTC(2026, 8, 1)), x2 = Math.min(x.getPixelForValue(X_MAX), a.right);
+      var x1 = x.getPixelForValue(Date.UTC(+DATA.meta.lastAvailablePoint.slice(0,4), +DATA.meta.lastAvailablePoint.slice(5,7), 1)), x2 = Math.min(x.getPixelForValue(X_MAX), a.right);
       c.save();
       c.fillStyle = 'rgba(224,123,0,0.08)';
       c.fillRect(x1, a.top, x2 - x1, a.bottom - a.top);
       c.fillStyle = '#8a5a00'; c.font = '11px Montserrat, sans-serif'; c.textAlign = 'right';
-      c.fillText('сен 2026: нет данных', x2 - 4, a.top + 14);
+      c.fillText('нет данных', x2 - 4, a.top + 14);
       c.restore();
     }
   };
@@ -206,7 +206,7 @@ permalink: "/sorgo-prices/"
     new Chart(document.getElementById('sorghumChart'), {
       type: 'line',
       data: { datasets: datasets },
-      plugins: [septPlugin],
+      plugins: [gapPlugin],
       options: {
         responsive: true,
         maintainAspectRatio: false,
@@ -237,7 +237,7 @@ permalink: "/sorgo-prices/"
             grid: { color: 'rgba(0,0,0,0.04)' },
             afterBuildTicks: function (axis) {
               var t = [];
-              for (var m = 0; m <= 8; m++) { t.push({ value: Date.UTC(2026, m, 1) }); }
+              for (var tick = new Date(X_MIN); tick.getTime() < X_MAX; tick.setUTCMonth(tick.getUTCMonth()+1)) { t.push({ value: tick.getTime() }); }
               axis.ticks = t;
             },
             ticks: {

@@ -3,6 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://bsgro.ru{{ page.url }}">
+  {% for code in site.langs %}
+  <link rel="alternate" hreflang="{{ code | lower }}" href="https://bsgro.ru{% if code != 'RU' %}/{{ code | lower }}{% endif %}{{ page.url }}">
+  {% endfor %}
+  <link rel="alternate" hreflang="x-default" href="https://bsgro.ru{{ page.url }}">
+  {% if page.url == "/" %}
+  <script>
+    if (location.pathname === '/' && !location.hash && !new URLSearchParams(location.search).has('lang')
+        && !document.referrer.startsWith(location.origin + '/')) {
+      let chosen;
+      try { chosen = localStorage.getItem('bsgro.lang'); } catch {}
+      const supported = {{ site.langs | dump | safe }}.map(code => code.toLowerCase());
+      const preferred = (navigator.languages || [navigator.language])
+        .map(code => code.toLowerCase().split('-')[0]).find(code => supported.includes(code));
+      const lang = supported.includes(chosen) ? chosen : preferred || 'en';
+      if (lang !== 'ru') location.replace('/' + lang + '/' + location.search);
+    }
+  </script>
+  {% endif %}
   <title>{{ pageTitle }}</title>
   {% if pageDescription %}<meta name="description" content="{{ pageDescription }}">{% endif %}
   {% if pageKeywords %}<meta name="keywords" content="{{ pageKeywords }}">{% endif %}

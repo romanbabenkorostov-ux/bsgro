@@ -56,3 +56,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.3 });
   document.querySelectorAll('#margin').forEach(el => barObs.observe(el));
 });
+
+document.querySelectorAll('.lang-switch a').forEach(link => {
+  link.addEventListener('click', () => {
+    link.hash = location.hash;
+    try { localStorage.setItem('bsgro.lang', link.hreflang); } catch {}
+  });
+});
