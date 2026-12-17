@@ -1,0 +1,155 @@
+---
+layout: base.njk
+pageId: "technology-map"
+pageTitle: "Технологическая карта возделывания новой культуры — БСГРО"
+pageDescription: "Настольная программа для полевых опытов и разработки технологических карт. Сравнение агроприёмов, урожайности и затрат на гектар. Цена с доработкой под требования заказчика — 1 500 000 руб."
+footerGroup: "agro"
+permalink: "/technology-map/"
+---
+<main>
+<section class="hero" style="padding:clamp(3rem,6vw,6rem) 0">
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <p class="fw-bold small text-uppercase" style="color:#c6ee9b;letter-spacing:.1em">Программа для полевых опытов</p>
+        <h1>Технологическая карта возделывания новой культуры</h1>
+        <p class="lead">Какая техника подходит для посева? Окупится ли дополнительная обработка? Сравните варианты на своих полях и составьте карту работ для следующего сезона.</p>
+        <a class="btn btn-hero" href="#example">Разобрать пример с сорго</a>
+        <a class="d-inline-block py-3 px-3 text-white fw-bold" href="#price">Стоимость и доработка</a>
+      </div>
+      <div class="col-lg-5">
+        <figure class="m-0 p-4 rounded-4 shadow" style="background:#fcfdf7;color:#173c36">
+          <figcaption class="d-flex justify-content-between flex-wrap gap-1">
+            <strong>Сахарное сорго</strong><span class="small">Учебный пример</span>
+          </figcaption>
+          <svg viewBox="0 0 400 250" class="w-100 my-3" role="img" aria-label="Каждый столбец схемы показывает пару делянок. Три пары для сравнения базового и нового способов посева.">
+            <defs>
+              <pattern id="rows" width="7" height="6" patternUnits="userSpaceOnUse"><path d="M1 0V6" stroke="#fff" stroke-opacity=".23" stroke-width="2"/></pattern>
+              <pattern id="grain" width="14" height="8" patternUnits="userSpaceOnUse"><path d="M2 0V8 M6 0V8" stroke="#fff" stroke-opacity=".25" stroke-width="2"/></pattern>
+            </defs>
+            <rect width="400" height="250" rx="14" fill="#e1ead5"/>
+            <g fill="none" stroke="#b1c8a9" stroke-width="1.3">
+              {% for i in range(0, 7) %}<path transform="translate(0 {{ i * 7 }})" d="M0 19Q75 -7 166 4T400 10M0 191Q70 159 181 197T400 172"/>{% endfor %}
+            </g>
+            <g transform="rotate(-7 200 125)">
+              <rect x="34" y="34" width="332" height="182" rx="4" fill="#fffbed" stroke="#99ad81"/>
+              {% for plot in ["А","Б","Б","Б","А","А"] %}
+              <g transform="translate({{ 42 + (loop.index0 % 3) * 107 }} {% if loop.index0 < 3 %}42{% else %}130{% endif %})">
+                <rect width="102" height="78" rx="2" fill="{% if plot == 'А' %}#327854{% else %}#b47a2a{% endif %}"/>
+                <rect width="102" height="78" fill="url(#{% if plot == 'А' %}rows{% else %}grain{% endif %})"/>
+                <text x="51" y="47" fill="white" text-anchor="middle" font-size="24" font-weight="700">{{ plot }}</text>
+              </g>
+              {% endfor %}
+            </g>
+          </svg>
+          <div class="small"><strong style="color:#266947">А</strong> &nbsp; Обычная сеялка хозяйства<br><strong style="color:#915c17">Б</strong> &nbsp; Сеялка точного высева</div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="example">
+  <div class="container">
+    <h2 class="section-title">Стоит ли менять сеялку для сорго?</h2>
+    <p class="col-lg-9 mb-4">Агроном закладывает три пары делянок. Сорт, партия семян и плановая норма высева одинаковы. В каждой паре сравнивают два способа посева. Для каждой делянки в программе ведут отдельную историю.</p>
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-7">
+        <h3 class="h5 mb-3">Что заносят в технологическую карту</h3>
+        {% for step, text in [
+          ["Посев", "Модель сеялки, междурядье, глубину заделки, фактический расход семян, скорость и время работы."],
+          ["Всходы", "Дату появления всходов, густоту стояния, пропуски и фотографии одних и тех же участков."],
+          ["Уборка", "Площадь учётной полосы, массу урожая, влажность и содержание сахаров в соке стеблей."]
+        ] %}
+        <div class="d-flex gap-3 border-top py-3">
+          <strong class="text-success">0{{ loop.index }}</strong>
+          <div><h4 class="h6 mb-1">{{ step }}</h4><p class="mb-0">{{ text }}</p></div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="col-lg-5">
+        <div class="p-4 bg-white rounded-4 shadow-sm">
+          <h3 class="h5">Окупится ли прибавка?</h3>
+          <p class="small">Подставьте свои цифры. Начальные значения условные. Цена относится к тонне товарной продукции одинакового качества.</p>
+          <form id="margin-demo" onsubmit="return false">
+            {% for key, label, value in [["gain","Прибавка урожая, т/га","2"],["price","Цена реализации, ₽/т","1800"],["cost","Дополнительные затраты, ₽/га","2400"]] %}
+            <div class="d-flex gap-2 align-items-center justify-content-between mb-2">
+              <label class="small" for="tm-{{ key }}">{{ label }}</label>
+              <input class="form-control text-end" style="width:7.5rem" id="tm-{{ key }}" name="{{ key }}" type="number" step="any" {% if key != "gain" %}min="0"{% endif %} required value="{{ value }}">
+            </div>
+            {% endfor %}
+            <p class="small my-3">Прибавка × цена − дополнительные затраты</p>
+            <output class="d-block fw-bold fs-4" style="color:var(--clr-navy)" aria-live="polite" for="tm-gain tm-price tm-cost">+1 200 ₽/га</output>
+            <button type="reset" class="btn btn-link text-success px-0 pb-0">Вернуть пример</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <p class="mt-4 mb-0 col-lg-10"><strong>Решение на следующий сезон.</strong> Сопоставьте результат по каждой паре делянок, проверьте качество сырья и затраты на уборку дополнительного урожая. Если эффект повторяется, перенесите выбранный способ посева и настройки техники в карту для большей площади.</p>
+  </div>
+</section>
+<section id="parameters">
+  <div class="container">
+    <h2 class="section-title">Что можно сравнить в полевом опыте</h2>
+    <p class="section-subtitle">Раскройте нужное направление, чтобы посмотреть примеры параметров. Для одного опыта можно объединить несколько направлений.</p>
+    {% for topic, question, fields in [
+      ["Культуры, сорта и гибриды","Как новый сорт проходит сезон в условиях хозяйства?","Предшественник, срок и норма посева, всхожесть, фазы развития по шкале BBCH, высота, биомасса, сроки созревания, урожайность и качество продукции."],
+      ["Сельскохозяйственная техника","Что меняется при замене агрегата?","Модель и настройки, ширина захвата, скорость, расход топлива, производительность, развороты, холостые переезды, простои и потери при уборке."],
+      ["Почвоулучшители и плодородие","Как долго сохраняется эффект после внесения?","Состав и партия материала, лабораторные характеристики, повторные внесения, глубина отбора проб, влажность, плотность, кислотность, органический углерод и доступные элементы питания по годам."],
+      ["Питание, рост и плодоношение","Как связаны срок обработки и выход товарной продукции?","Доза действующего вещества, фаза обработки, сроки цветения, количество завязей, число и масса плодов, доля товарного урожая. Набор наблюдений зависит от культуры."],
+      ["Средства защиты растений","Как изменилось состояние растений после обработки?","Целевой вредный организм, исходная поражённость, препарат и партия, концентрация, погодные условия, повторные осмотры, признаки повреждения и затраты на гектар."],
+      ["Технологии внесения","Чем различаются способы доставки одного и того же вещества?","Сплошное, локальное или листовое внесение, глубина, способ заделки, расход рабочего раствора, состав баковой смеси, порядок смешивания и фактическая обработанная площадь."],
+      ["Севооборот и покровные культуры","Что меняется в почве к посеву следующей культуры?","Видовой состав высеянной и естественной растительности, периоды вегетации, укосы и заделка, масса растительных остатков, запасы влаги и последействие в следующем сезоне."]
+    ] %}
+    <details class="border-bottom py-3" name="topics">
+      <summary class="fw-bold" style="color:var(--clr-navy)">{{ topic }}</summary>
+      <p class="mt-3 mb-1 fw-semibold">{{ question }}</p>
+      <p class="mb-1 col-lg-10">{{ fields }}</p>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+<section>
+  <div class="container">
+    <h2 class="section-title mb-4">От полевого журнала до карты работ</h2>
+    <div class="row g-4">
+      {% for title, text in [
+        ["Агроном планирует", "Задаёт контроль и варианты опыта, отмечает делянки на карте. Для каждой операции указывает срок, исполнителя, материалы, технику и плановые затраты."],
+        ["Команда фиксирует факт", "Исполнители заполняют выданные таблицы Excel. Агроном загружает результаты, связывает их с наблюдениями, фотографиями и анализами почвы. Погоду и снимки Sentinel-2 можно получить по запросу."],
+        ["Хозяйство выбирает технологию", "Сравнивает план и факт, себестоимость и выручку на гектар. Сохраняет технологическую карту для следующего сезона и формирует интерактивный отчёт HTML с таблицами Excel."]
+      ] %}
+      <div class="col-lg-4"><h3 class="h5 text-success">{{ title }}</h3><p class="mb-0">{{ text }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section id="price" style="background:#092b42;color:white">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-7">
+        <h2 class="mb-3">Программа для вашего хозяйства</h2>
+        <p>Настольное приложение для Windows 10 и 11. Проекты хранятся на вашем компьютере. С записями и отчётами можно работать без интернета.</p>
+        <p class="mb-0">Пришлите название культуры, перечень сравниваемых вариантов и пример вашей технологической карты. Вместе определим, какие показатели, формы ввода и расчёты нужно адаптировать.</p>
+      </div>
+      <div class="col-lg-5">
+        <strong class="d-block display-5 fw-bold" style="color:#c6ee9b">1 500 000 ₽</strong>
+        <p>В стоимость входит доработка программы под согласованные требования заказчика.</p>
+        <a class="btn btn-light fw-bold p-3" href="mailto:{{ site.contact.email }}?subject=BSGRO%20%E2%80%94%20%D1%82%D0%B5%D1%85%D0%BA%D0%B0%D1%80%D1%82%D0%B0">Обсудить свою культуру</a>
+        <a class="d-block text-white mt-3" href="tel:{{ site.contact.phoneFmt }}">{{ site.contact.name }}, {{ site.contact.phone }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+  const demo = document.getElementById('margin-demo');
+  const rubles = new Intl.NumberFormat('ru-RU', {signDisplay: 'exceptZero', maximumFractionDigits: 2});
+  function showMargin() {
+    const {gain, price, cost} = demo.elements;
+    const value = gain.valueAsNumber * price.valueAsNumber - cost.valueAsNumber;
+    demo.querySelector('output').value = demo.checkValidity() && Number.isFinite(value)
+      ? rubles.format(value) + ' ₽/га' : 'Проверьте значения';
+  }
+  demo.addEventListener('input', showMargin);
+  demo.addEventListener('reset', () => requestAnimationFrame(showMargin));
+  showMargin();
+</script>

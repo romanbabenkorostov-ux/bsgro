@@ -17,6 +17,12 @@
           "pageId": "agro"
         },
         {
+          "label": "Технологические карты",
+          "url": "/technology-map/",
+          "icon": "bi-journal-text",
+          "pageId": "technology-map"
+        },
+        {
           "label": "Экономическая модель 2026",
           "url": "/agro-economics/",
           "icon": "bi-calculator",
