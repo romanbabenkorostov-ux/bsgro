@@ -24,6 +24,8 @@ for (const path of paths) {
       const url = new URL(link.attribs.href);
       assert.equal(url.hostname,'www.google.com');
       assert(url.searchParams.get('query'));
+      const place = trip.places[row.attribs['data-point']];
+      if (place.useCoordinates) assert.equal(url.searchParams.get('query'),place.coords.join(','));
     }
     const routes = all('a').filter(a => a.attribs.href?.startsWith('https://www.google.com/maps/dir/'))
       .map(a => new URL(a.attribs.href).searchParams);
@@ -33,6 +35,7 @@ for (const path of paths) {
       if (i) assert.equal(route.get('origin'),routes[i-1].get('destination'));
     }
     assert.match(routes[1].get('destination'),/Puerto Norte Design Hotel/);
+    assert.equal(routes[2].get('waypoints'),'-33.0316389,-60.8897222');
     assert.match(routes[3].get('waypoints'),/Industrial Las Parejas/);
     assert.match(routes[3].get('destination'),/INTA.*Marcos Juárez/);
     assert.equal(routes[4].get('waypoints').split('|').length,2);

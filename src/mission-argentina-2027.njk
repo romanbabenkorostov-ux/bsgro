@@ -134,7 +134,7 @@ permalink: "/mission/argentina-2027/"
             <td>
               <strong>{{ place.name }}</strong>
               {% if place.site %}<div class="small">{{ place.site }}</div>{% endif %}
-              <a href="https://www.google.com/maps/search/?api=1&amp;query={{ (place.site or (place.coords | join(','))) | urlencode }}" target="_blank" rel="noopener">Google Maps ↗</a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query={{ place | mapLocation | urlencode }}" target="_blank" rel="noopener">Google Maps ↗</a>
             </td>
             <td>
               <ul class="mb-0 ps-3 small">

@@ -13,10 +13,15 @@ module.exports = function(eleventyConfig) {
   // --- Фильтр: true, если срок iso пуст или ещё не наступил ---
   eleventyConfig.addFilter("visibleNow", (iso) => !iso || buildNow < Date.parse(iso));
 
+  function mapLocation(place) {
+    return place.site && !place.useCoordinates ? place.site : place.coords.join(",");
+  }
+  eleventyConfig.addFilter("mapLocation", mapLocation);
+
   eleventyConfig.addFilter("drivingRoute", (day, previous, places) => {
     const stops = day.visits.map(visit => visit.place);
     if (stops[0] !== previous) stops.unshift(previous);
-    const points = stops.map(i => places[i].site || places[i].coords.join(","));
+    const points = stops.map(i => mapLocation(places[i]));
     const params = new URLSearchParams({
       api: 1, travelmode: "driving", origin: points[0], destination: points.at(-1)
     });
