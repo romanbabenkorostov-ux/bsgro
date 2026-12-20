@@ -12,6 +12,32 @@ for (const path of paths) {
   const all = name => DomUtils.getElementsByTagName(name,doc);
   const lang = all('html')[0].attribs.lang;
   const slug = path.replace(/^\/(es|en)\//,'/');
+  if (slug === '/mission/argentina-2027/') {
+    const trip = require('../src/_data/argentinaTrip.json');
+    const visits = all('tr').filter(row => row.attribs['data-point'] !== undefined);
+    const points = visits.map(row => Number(row.attribs['data-point']));
+    assert.deepEqual(points,trip.days.flatMap(day => day.visits.map(v => v.place)));
+    assert.equal(new Set(points).size,trip.places.length);
+    assert.deepEqual(trip.places[0].coords,trip.airports.EZE);
+    for (const row of visits) {
+      const link = DomUtils.getElementsByTagName('a',row)[0];
+      const url = new URL(link.attribs.href);
+      assert.equal(url.hostname,'www.google.com');
+      assert(url.searchParams.get('query'));
+    }
+    const routes = all('a').filter(a => a.attribs.href?.startsWith('https://www.google.com/maps/dir/'))
+      .map(a => new URL(a.attribs.href).searchParams);
+    assert.equal(routes.length,10);
+    for (const [i, route] of routes.entries()) {
+      assert(route.get('origin') && route.get('destination'));
+      if (i) assert.equal(route.get('origin'),routes[i-1].get('destination'));
+    }
+    assert.match(routes[1].get('destination'),/Puerto Norte Design Hotel/);
+    assert.match(routes[3].get('waypoints'),/Industrial Las Parejas/);
+    assert.match(routes[3].get('destination'),/INTA.*Marcos Juárez/);
+    assert.equal(routes[4].get('waypoints').split('|').length,2);
+    assert.equal(routes[6].get('origin'),routes[6].get('destination'));
+  }
   const url = l => (l==='ru'?'':'/'+l) + slug;
   assert.equal(path,url(lang));
   const links = all('link').map(n=>n.attribs);

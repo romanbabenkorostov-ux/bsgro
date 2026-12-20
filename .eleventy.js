@@ -7,11 +7,22 @@ module.exports = function(eleventyConfig) {
 
   // --- Архив: после срока страница миссии в Аргентину не собирается ---
   if (buildNow >= Date.parse(archive.argentinaMission)) {
-    eleventyConfig.ignores.add("src/mission-argentina-2026.njk");
+    eleventyConfig.ignores.add("src/mission-argentina-2027.njk");
   }
 
   // --- Фильтр: true, если срок iso пуст или ещё не наступил ---
   eleventyConfig.addFilter("visibleNow", (iso) => !iso || buildNow < Date.parse(iso));
+
+  eleventyConfig.addFilter("drivingRoute", (day, previous, places) => {
+    const stops = day.visits.map(visit => visit.place);
+    if (stops[0] !== previous) stops.unshift(previous);
+    const points = stops.map(i => places[i].site || places[i].coords.join(","));
+    const params = new URLSearchParams({
+      api: 1, travelmode: "driving", origin: points[0], destination: points.at(-1)
+    });
+    if (points.length > 2) params.set("waypoints", points.slice(1, -1).join("|"));
+    return "https://www.google.com/maps/dir/?" + params;
+  });
 
   // --- Passthrough copy: статика без обработки ---
   eleventyConfig.addPassthroughCopy("src/css");
