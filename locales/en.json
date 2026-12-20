@@ -1912,5 +1912,20 @@
   "Номер на карте открывает программу остановки. Нажмите на строку программы, чтобы увидеть место на карте.": "Select a map number to see the activities at that stop. Select a row to locate it on the map.",
   "Линии показывают порядок остановок. Для мест без адреса отмечен центр населённого пункта.": "Lines show the order of stops. Town centres stand in for locations without an address.",
   "Маршрут дня": "Driving route",
-  "Место": "Location"
+  "Место": "Location",
+  "Понедельник": "Monday",
+  "Вторник": "Tuesday",
+  "Среда": "Wednesday",
+  "Четверг": "Thursday",
+  "Пятница": "Friday",
+  "Суббота": "Saturday",
+  "Перед поездкой": "Before you travel",
+  "Местное время": "Local time",
+  "В программе указано местное время. Буэнос-Айрес отстаёт от Москвы на 6 часов. Когда в Буэнос-Айресе 09:00, в Москве 15:00.": "The itinerary uses local time. Buenos Aires is 6 hours behind Moscow. When it’s 09:00 in Buenos Aires, it’s 15:00 in Moscow.",
+  "Лето в январе": "Summer in January",
+  "В январе в Аргентине разгар лета. По ощущениям погода в Буэнос-Айресе может напоминать июль в Краснодарском крае, в районе Росарио — в Ростовской области, а в предгорьях Кордовы — на Ставрополье.": "January is midsummer in Argentina. Buenos Aires can feel like July in Russia’s Krasnodar region, the Rosario area like July in the Rostov region, and the foothills of Córdoba like July in the Stavropol region.",
+  "Защита от комаров": "Mosquito protection",
+  "Маршрут по Аргентине проходит вдали от Амазонии и вне зон риска жёлтой лихорадки. Летом возможны случаи денге. Возьмите с собой репеллент.": "The route through Argentina is far from the Amazon and outside designated yellow fever risk areas. Dengue can occur in summer. Bring insect repellent.",
+  "Зоны риска жёлтой лихорадки": "Yellow fever risk areas",
+  "Профилактика денге (PDF)": "Dengue prevention (PDF)"
 }

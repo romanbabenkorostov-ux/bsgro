@@ -1912,5 +1912,20 @@
   "Номер на карте открывает программу остановки. Нажмите на строку программы, чтобы увидеть место на карте.": "Seleccione un número en el mapa para ver las actividades de esa parada. Seleccione una fila para localizarla en el mapa.",
   "Линии показывают порядок остановок. Для мест без адреса отмечен центр населённого пункта.": "Las líneas indican el orden de las paradas. Si falta la dirección, se señala el centro de la localidad.",
   "Маршрут дня": "Ruta del día",
-  "Место": "Lugar"
+  "Место": "Lugar",
+  "Понедельник": "Lunes",
+  "Вторник": "Martes",
+  "Среда": "Miércoles",
+  "Четверг": "Jueves",
+  "Пятница": "Viernes",
+  "Суббота": "Sábado",
+  "Перед поездкой": "Antes del viaje",
+  "Местное время": "Hora local",
+  "В программе указано местное время. Буэнос-Айрес отстаёт от Москвы на 6 часов. Когда в Буэнос-Айресе 09:00, в Москве 15:00.": "El programa indica la hora local. Buenos Aires está 6 horas por detrás de Moscú. Cuando son las 09:00 en Buenos Aires, en Moscú son las 15:00.",
+  "Лето в январе": "Verano en enero",
+  "В январе в Аргентине разгар лета. По ощущениям погода в Буэнос-Айресе может напоминать июль в Краснодарском крае, в районе Росарио — в Ростовской области, а в предгорьях Кордовы — на Ставрополье.": "En enero es pleno verano en Argentina. Como referencia para quienes vienen de Rusia, el clima de Buenos Aires puede recordar al de julio en Krasnodar, el de Rosario al de la región de Rostov y el de las sierras de Córdoba al de Stávropol.",
+  "Защита от комаров": "Protección contra los mosquitos",
+  "Маршрут по Аргентине проходит вдали от Амазонии и вне зон риска жёлтой лихорадки. Летом возможны случаи денге. Возьмите с собой репеллент.": "El recorrido por Argentina está lejos de la Amazonía y fuera de las zonas de riesgo de fiebre amarilla. En verano puede haber casos de dengue. Lleve repelente de insectos.",
+  "Зоны риска жёлтой лихорадки": "Zonas de riesgo de fiebre amarilla",
+  "Профилактика денге (PDF)": "Prevención del dengue (PDF)"
 }

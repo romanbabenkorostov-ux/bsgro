@@ -56,6 +56,25 @@ permalink: "/mission/argentina-2027/"
 
 <section style="padding:1.5rem 0 0;">
   <div class="container">
+    <h2 class="section-title">Перед поездкой</h2>
+    <div class="row g-4 mb-4">
+      <div class="col-lg-4">
+        <h3 class="h5">Местное время</h3>
+        <p class="mb-0">В программе указано местное время. Буэнос-Айрес отстаёт от Москвы на 6 часов. Когда в Буэнос-Айресе 09:00, в Москве 15:00.</p>
+      </div>
+      <div class="col-lg-4">
+        <h3 class="h5">Лето в январе</h3>
+        <p class="mb-0">В январе в Аргентине разгар лета. По ощущениям погода в Буэнос-Айресе может напоминать июль в Краснодарском крае, в районе Росарио — в Ростовской области, а в предгорьях Кордовы — на Ставрополье.</p>
+      </div>
+      <div class="col-lg-4">
+        <h3 class="h5">Защита от комаров</h3>
+        <p class="mb-0">Маршрут по Аргентине проходит вдали от Амазонии и вне зон риска жёлтой лихорадки. Летом возможны случаи денге. Возьмите с собой репеллент.</p>
+        <div class="small mt-2">
+          <a href="https://www.argentina.gob.ar/salud/fiebreamarilla/vacuna">Зоны риска жёлтой лихорадки</a><br>
+          <a href="https://buenosaires.gob.ar/sites/default/files/2025-06/Folleto%20dengue.pdf">Профилактика денге (PDF)</a>
+        </div>
+      </div>
+    </div>
     <div class="ar-note fade-up"><i class="bi bi-signpost-split me-1"></i>Примерный маршрут поездки (не оферта).</div>
   </div>
 </section>
@@ -99,7 +118,7 @@ permalink: "/mission/argentina-2027/"
         <tbody>
           <tr><th colspan="3" scope="rowgroup">
             <div class="d-flex flex-wrap gap-3 align-items-center">
-              <strong>{{ day.date }}</strong>
+              <strong>{{ day.date }} · <span>{{ day.weekday }}</span></strong>
               {% if day.km %}<span>{{ day.km }} км</span>{% endif %}
               {% if day.night %}<span>{{ day.night }}</span>{% endif %}
               <a class="ms-auto" href="{{ day | drivingRoute(previous, trip.places) | escape }}" target="_blank" rel="noopener">Маршрут дня</a>
