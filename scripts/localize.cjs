@@ -30,7 +30,7 @@ function localize(node, tr, prefix, pages) {
   node.children?.forEach(n => localize(n,tr,prefix,pages));
 }
 
-module.exports = ({dir}) => {
+module.exports = async ({dir}) => {
   const output = dir.output;
   const site = 'https://bsgro.ru';
   const sitemap = path.join(output,'sitemap.xml');
@@ -64,6 +64,10 @@ module.exports = ({dir}) => {
       const target = path.join(output,base,url,'index.html');
       fs.mkdirSync(path.dirname(target),{recursive:true});
       fs.writeFileSync(target,render(doc,{encodeEntities:'utf8'}));
+      if (url === '/mission/argentina-2027/') {
+        const file = await require('./schedule.cjs')(doc, site + base + url, lang);
+        fs.writeFileSync(path.join(path.dirname(target), 'argentina-2027.docx'), file);
+      }
       urls.push('  <url><loc>'+site+base+url+'</loc></url>');
     }
     if (base) {

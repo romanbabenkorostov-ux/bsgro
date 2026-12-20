@@ -13,6 +13,10 @@ permalink: "/mission/argentina-2027/"
   #arFlights, #arMap { height:480px; border-radius:var(--radius); box-shadow:0 2px 12px var(--clr-card-shadow); scroll-margin-top:90px; z-index:0; }
   #arMapTable tr.is-active { background:#fff3b0 !important; transition:background .3s; }
   #arFlights { height:380px; }
+  #mapExport { max-width:95vw; border:0; border-radius:12px; color:var(--clr-navy); }
+  #mapExport::backdrop { background:#061d33b0; }
+  #mapExport canvas:not([hidden]) { display:block; max-width:100%; max-height:56vh; touch-action:none; cursor:crosshair; margin:auto; }
+
   .leaflet-tooltip.ar-airport { padding:0 4px; background:#1259ac; color:white; border:1px solid white; border-radius:12px; text-align:center; font:bold 11px/20px sans-serif; }
   .ar-flight-panel { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem; }
   #arMapTable th[colspan] { background:var(--clr-navy); color:white; text-transform:none; letter-spacing:normal; }
@@ -91,6 +95,7 @@ permalink: "/mission/argentina-2027/"
       <button class="btn btn-sm btn-outline-primary" id="arDepartures" type="button" aria-controls="arFlights">Варианты вылета</button>
     </div>
     <div id="arFlights" role="region" aria-label="Маршрут перелётов"></div>
+    <button class="btn btn-outline-primary mt-2" type="button" data-map-export="arFlights"><i class="bi bi-image me-2"></i>Сохранить фрагмент карты (JPG)</button>
   </div>
 </section>
 
@@ -100,6 +105,7 @@ permalink: "/mission/argentina-2027/"
     <h2 class="section-title fade-up"><span class="badge bg-danger rounded-pill me-2" style="font-size:0.7em;"><i class="bi bi-map"></i></span>Остановки в Аргентине</h2>
     <p>Номер на карте открывает программу остановки. Нажмите на строку программы, чтобы увидеть место на карте.</p>
     <div id="arMap" role="region" aria-label="Карта маршрута агромиссии в Аргентину" class="fade-up"></div>
+    <button class="btn btn-outline-primary mt-2" type="button" data-map-export="arMap"><i class="bi bi-image me-2"></i>Сохранить фрагмент карты (JPG)</button>
     <p class="small text-muted mt-2">Линии показывают порядок остановок. Для мест без адреса отмечен центр населённого пункта.</p>
     <p id="arLive" class="visually-hidden" aria-live="polite"></p>
     <noscript><p class="small mt-2">Для интерактивной карты нужен JavaScript. Программа по дням доступна в таблице ниже.</p></noscript>
@@ -111,6 +117,7 @@ permalink: "/mission/argentina-2027/"
   <div class="container">
     <p class="lead fw-semibold mb-2">«Секреты успеха растениеводства Аргентины»</p>
     <h2 class="section-title fade-up"><span class="badge bg-success rounded-pill me-2" style="font-size:0.7em;"><i class="bi bi-calendar-week"></i></span>Программа по дням</h2>
+    <a class="btn btn-success mb-3" href="argentina-2027.docx" download><i class="bi bi-file-earmark-word me-2"></i>Скачать расписание для печати (DOCX)</a>
     <div class="table-responsive">
       <table id="arMapTable" class="table table-striped table-bsgro table-cards">
         <thead><tr><th>№</th><th>Место</th><th>Программа</th></tr></thead>
@@ -169,6 +176,18 @@ permalink: "/mission/argentina-2027/"
   </div>
 </section>
 
+<dialog id="mapExport" aria-labelledby="mapExportTitle">
+  <h3 id="mapExportTitle" class="h5">Фрагмент карты</h3>
+  <p>Выделите прямоугольник мышью или пальцем. Без выделения сохранится весь видимый участок.</p>
+  <canvas></canvas>
+  <p role="alert" hidden>Не удалось сохранить карту. Дождитесь загрузки карты и повторите попытку.</p>
+  <form method="dialog" class="d-flex flex-wrap gap-2 mt-3">
+    <button type="button" class="btn btn-success" id="saveMap">Скачать JPG</button>
+    <button type="button" class="btn btn-outline-primary" id="resetMap">Сбросить выделение</button>
+    <button class="btn btn-outline-secondary">Закрыть</button>
+  </form>
+</dialog>
+<script src="/js/map-export.js" defer></script>
 <script src="/assets/vendor/leaflet/leaflet.js"></script>
 <script>
 (function () {
@@ -198,12 +217,12 @@ permalink: "/mission/argentina-2027/"
 
   function createMap(id, scrollWheelZoom) {
     var baseOSM = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      maxZoom: 18, crossOrigin: 'anonymous', attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     });
     var baseSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 18, attribution: 'Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics & GIS User Community'
+      maxZoom: 18, crossOrigin: 'anonymous', attribution: 'Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics & GIS User Community'
     });
-    var view = L.map(id, { layers:[baseOSM], scrollWheelZoom:scrollWheelZoom });
+    var view = L.map(id, { layers:[baseOSM], preferCanvas:true, scrollWheelZoom:scrollWheelZoom });
     view.attributionControl.setPrefix(false);
     L.control.layers({ OpenStreetMap: baseOSM, 'Esri World Imagery': baseSat }).addTo(view);
     return view;

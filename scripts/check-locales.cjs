@@ -13,6 +13,11 @@ for (const path of paths) {
   const lang = all('html')[0].attribs.lang;
   const slug = path.replace(/^\/(es|en)\//,'/');
   if (slug === '/mission/argentina-2027/') {
+    const download = all('a').find(a => a.attribs.href?.endsWith('.docx'));
+    assert.equal(download.attribs.href,'argentina-2027.docx');
+    assert.equal(fs.readFileSync('_site'+path+download.attribs.href).toString('ascii',0,2),'PK');
+    assert.deepEqual(all('button').map(b => b.attribs['data-map-export']).filter(Boolean),['arFlights','arMap']);
+    new vm.Script(fs.readFileSync('_site/js/map-export.js','utf8'));
     const trip = require('../src/_data/argentinaTrip.json');
     const visits = all('tr').filter(row => row.attribs['data-point'] !== undefined);
     const points = visits.map(row => Number(row.attribs['data-point']));
