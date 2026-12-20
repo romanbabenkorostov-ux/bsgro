@@ -1873,10 +1873,8 @@
   "07:30 – завтрак.": "07:30 – Breakfast.",
   "08:00 – выезд в Буэнос-Айрес.": "08:00 – Departure for Buenos Aires.",
   "Обед в дороге.": "Lunch on the road.",
-  "17:00 — прибытие в Буэнос-Айрес. Культурная программа. Танго-шоу.": "17:00 – Arrival in Buenos Aires. Cultural activities and a tango show.",
   "Экскурсия по Буэнос-Айресу: исторические и современные районы. Посещение торговых центров, сувенирных лавок, продуктовых магазинов.": "Tour historic and modern Buenos Aires neighbourhoods. Visit shopping centres, souvenir shops and food stores.",
   "Выезд в аэропорт, регистрация на рейс.": "Transfer to the airport and flight check-in.",
-  "Обратный вылет.": "Return flight.",
   "Условия участия": "Participation details",
   "Группа от 4 до 12 человек.": "Group size of 4 to 12 people.",
   "В пакет услуг входят": "The package includes",
@@ -1924,7 +1922,13 @@
   "В программе указано местное время. Буэнос-Айрес отстаёт от Москвы на 6 часов. Когда в Буэнос-Айресе 09:00, в Москве 15:00.": "The itinerary uses local time. Buenos Aires is 6 hours behind Moscow. When it’s 09:00 in Buenos Aires, it’s 15:00 in Moscow.",
   "Лето в январе": "Summer in January",
   "В январе в Аргентине разгар лета. По ощущениям погода в Буэнос-Айресе может напоминать июль в Краснодарском крае, в районе Росарио — в Ростовской области, а в предгорьях Кордовы — на Ставрополье.": "January is midsummer in Argentina. Buenos Aires can feel like July in Russia’s Krasnodar region, the Rosario area like July in the Rostov region, and the foothills of Córdoba like July in the Stavropol region.",
-  "Защита от комаров": "Mosquito protection",
-  "Маршрут по Аргентине проходит вдали от Амазонии и вне зон риска жёлтой лихорадки. Возьмите с собой репеллент.": "The route through Argentina is far from the Amazon and outside designated yellow fever risk areas. Bring insect repellent.",
-  "Зоны риска жёлтой лихорадки": "Yellow fever risk areas"
+  "Деньги на сувениры": "Money for souvenirs",
+  "Заранее покупать аргентинские песо не нужно. Достаточно взять с собой доллары США и при необходимости обменять их на месте.": "There’s no need to buy Argentine pesos in advance. Bring US dollars and exchange them locally if needed.",
+  "Документы для поездки": "Travel documents",
+  "Гражданам России для этой поездки виза в Аргентину не нужна. Срок безвизового пребывания — до 90 дней в течение 180 дней.": "Russian citizens do not need a visa for this trip to Argentina. Visa-free stays are limited to 90 days in any 180-day period.",
+  "Загранпаспорт должен действовать всю поездку. Для безвизового въезда в Аргентину дополнительный запас в месяцах не требуется. Уточните у авиакомпании требования к сроку действия паспорта при пересадках. Возьмите с собой полис медицинского страхования на весь срок пребывания.": "Your passport must be valid throughout the trip. Argentina does not require additional months of validity for visa-free entry. Check passport requirements for connections with the airline. Bring proof of health insurance covering your entire stay.",
+  "Для пересадки в Стамбуле мы предоставим приглашение, подтверждающее цель визита в Аргентину. Предъявите его по запросу авиакомпании.": "We will provide an invitation confirming the purpose of your visit to Argentina for your connection in Istanbul. Show it to the airline on request.",
+  "17:00 — прибытие в Буэнос-Айрес.": "17:00 – Arrival in Buenos Aires.",
+  "23:55 — вылет из Буэнос-Айреса (EZE) в Стамбул (IST) рейсом Turkish Airlines TK16 с промежуточной посадкой в Сан-Паулу (GRU).": "23:55 – Turkish Airlines flight TK16 departs Buenos Aires (EZE) for Istanbul (IST) via São Paulo (GRU).",
+  "Вечером — танго-шоу": "Evening tango show"
 }

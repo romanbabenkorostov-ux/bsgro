@@ -67,12 +67,15 @@ permalink: "/mission/argentina-2027/"
         <p class="mb-0">В январе в Аргентине разгар лета. По ощущениям погода в Буэнос-Айресе может напоминать июль в Краснодарском крае, в районе Росарио — в Ростовской области, а в предгорьях Кордовы — на Ставрополье.</p>
       </div>
       <div class="col-lg-4">
-        <h3 class="h5">Защита от комаров</h3>
-        <p class="mb-0">Маршрут по Аргентине проходит вдали от Амазонии и вне зон риска жёлтой лихорадки. Возьмите с собой репеллент.</p>
-        <div class="small mt-2">
-          <a href="https://www.argentina.gob.ar/salud/fiebreamarilla/vacuna">Зоны риска жёлтой лихорадки</a>
-        </div>
+        <h3 class="h5">Деньги на сувениры</h3>
+        <p class="mb-0">Заранее покупать аргентинские песо не нужно. Достаточно взять с собой доллары США и при необходимости обменять их на месте.</p>
       </div>
+    </div>
+    <div class="card-custom p-4 mb-4">
+      <h3 class="h5">Документы для поездки</h3>
+      <p>Гражданам России для этой поездки виза в Аргентину не нужна. Срок безвизового пребывания — до 90 дней в течение 180 дней.</p>
+      <p>Загранпаспорт должен действовать всю поездку. Для безвизового въезда в Аргентину дополнительный запас в месяцах не требуется. Уточните у авиакомпании требования к сроку действия паспорта при пересадках. Возьмите с собой полис медицинского страхования на весь срок пребывания.</p>
+      <p class="mb-0">Для пересадки в Стамбуле мы предоставим приглашение, подтверждающее цель визита в Аргентину. Предъявите его по запросу авиакомпании.</p>
     </div>
     <div class="ar-note fade-up"><i class="bi bi-signpost-split me-1"></i>Примерный маршрут поездки (не оферта).</div>
   </div>
@@ -133,7 +136,14 @@ permalink: "/mission/argentina-2027/"
               {% if place.site %}<div class="small">{{ place.site }}</div>{% endif %}
               <a href="https://www.google.com/maps/search/?api=1&amp;query={{ (place.site or (place.coords | join(','))) | urlencode }}" target="_blank" rel="noopener">Google Maps ↗</a>
             </td>
-            <td><ul class="mb-0 ps-3 small">{% for w in visit.program %}<li>{{ w }}</li>{% endfor %}</ul></td>
+            <td>
+              <ul class="mb-0 ps-3 small">
+                {% for w in visit.program %}<li>{{ w }}</li>{% endfor %}
+                {% if visit.tangoShow %}
+                  <li><a href="{{ site.tangoShowUrl | escape }}" target="_blank" rel="noopener">Вечером — танго-шоу</a></li>
+                {% endif %}
+              </ul>
+            </td>
           </tr>
           {% endfor %}
         </tbody>

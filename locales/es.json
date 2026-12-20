@@ -1873,10 +1873,8 @@
   "07:30 – завтрак.": "07:30 – Desayuno.",
   "08:00 – выезд в Буэнос-Айрес.": "08:00 – Salida hacia Buenos Aires.",
   "Обед в дороге.": "Almuerzo en ruta.",
-  "17:00 — прибытие в Буэнос-Айрес. Культурная программа. Танго-шоу.": "17:00 – Llegada a Buenos Aires. Actividades culturales y espectáculo de tango.",
   "Экскурсия по Буэнос-Айресу: исторические и современные районы. Посещение торговых центров, сувенирных лавок, продуктовых магазинов.": "Recorrido por barrios históricos y modernos de Buenos Aires. Visitas a centros comerciales, tiendas de recuerdos y comercios de alimentos.",
   "Выезд в аэропорт, регистрация на рейс.": "Traslado al aeropuerto y facturación del vuelo.",
-  "Обратный вылет.": "Vuelo de regreso.",
   "Условия участия": "Condiciones de participación",
   "Группа от 4 до 12 человек.": "Grupo de 4 a 12 personas.",
   "В пакет услуг входят": "El paquete incluye",
@@ -1924,7 +1922,13 @@
   "В программе указано местное время. Буэнос-Айрес отстаёт от Москвы на 6 часов. Когда в Буэнос-Айресе 09:00, в Москве 15:00.": "El programa indica la hora local. Buenos Aires está 6 horas por detrás de Moscú. Cuando son las 09:00 en Buenos Aires, en Moscú son las 15:00.",
   "Лето в январе": "Verano en enero",
   "В январе в Аргентине разгар лета. По ощущениям погода в Буэнос-Айресе может напоминать июль в Краснодарском крае, в районе Росарио — в Ростовской области, а в предгорьях Кордовы — на Ставрополье.": "En enero es pleno verano en Argentina. Como referencia para quienes vienen de Rusia, el clima de Buenos Aires puede recordar al de julio en Krasnodar, el de Rosario al de la región de Rostov y el de las sierras de Córdoba al de Stávropol.",
-  "Защита от комаров": "Protección contra los mosquitos",
-  "Маршрут по Аргентине проходит вдали от Амазонии и вне зон риска жёлтой лихорадки. Возьмите с собой репеллент.": "El recorrido por Argentina está lejos de la Amazonía y fuera de las zonas de riesgo de fiebre amarilla. Lleve repelente de insectos.",
-  "Зоны риска жёлтой лихорадки": "Zonas de riesgo de fiebre amarilla"
+  "Деньги на сувениры": "Dinero para recuerdos",
+  "Заранее покупать аргентинские песо не нужно. Достаточно взять с собой доллары США и при необходимости обменять их на месте.": "No hace falta comprar pesos argentinos antes del viaje. Basta con traer dólares estadounidenses y cambiarlos en destino si es necesario.",
+  "Документы для поездки": "Documentación para el viaje",
+  "Гражданам России для этой поездки виза в Аргентину не нужна. Срок безвизового пребывания — до 90 дней в течение 180 дней.": "Los ciudadanos rusos no necesitan visa para este viaje a Argentina. Pueden permanecer sin visa hasta 90 días en un período de 180 días.",
+  "Загранпаспорт должен действовать всю поездку. Для безвизового въезда в Аргентину дополнительный запас в месяцах не требуется. Уточните у авиакомпании требования к сроку действия паспорта при пересадках. Возьмите с собой полис медицинского страхования на весь срок пребывания.": "El pasaporte debe estar vigente durante todo el viaje. Argentina no exige meses adicionales de vigencia para ingresar sin visa. Consulte con la aerolínea los requisitos de vigencia del pasaporte para las escalas. Lleve un seguro médico que cubra toda la estadía.",
+  "Для пересадки в Стамбуле мы предоставим приглашение, подтверждающее цель визита в Аргентину. Предъявите его по запросу авиакомпании.": "Para la conexión en Estambul, le entregaremos una carta de invitación que confirma el motivo de su visita a Argentina. Preséntela si la aerolínea se la solicita.",
+  "17:00 — прибытие в Буэнос-Айрес.": "17:00 – Llegada a Buenos Aires.",
+  "23:55 — вылет из Буэнос-Айреса (EZE) в Стамбул (IST) рейсом Turkish Airlines TK16 с промежуточной посадкой в Сан-Паулу (GRU).": "23:55 – Salida de Buenos Aires (EZE) hacia Estambul (IST) en el vuelo TK16 de Turkish Airlines con escala en São Paulo (GRU).",
+  "Вечером — танго-шоу": "Espectáculo nocturno de tango"
 }
