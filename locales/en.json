@@ -1929,5 +1929,21 @@
   "Не удалось сохранить карту. Дождитесь загрузки карты и повторите попытку.": "Could not save the map. Wait for it to load and try again.",
   "Скачать JPG": "Download JPG",
   "Сбросить выделение": "Clear selection",
-  "Закрыть": "Close"
+  "Закрыть": "Close",
+  "Цифровая тень агроэксперимента — CCA | БСГРО": "Digital Shadow of an Agricultural Experiment — CCA | BSGRO",
+  "Цифровая тень агроэксперимента": "Digital Shadow of an Agricultural Experiment",
+  "Документация": "Documentation",
+  "Лицензия и цена": "License and price",
+  "Цифровая тень агроэксперимента: настольное приложение сопровождения агроопытов": "Digital Shadow of an Agricultural Experiment: desktop application for field trials",
+  "Правообладатель — Бабенко Роман Владимирович.": "Rights holder — Roman Vladimirovich Babenko.",
+  "Поддержка": "Support",
+  "Как работать с программой": "Using the software",
+  "Выберите проект и сезон, проверьте делянки на карте и сопоставьте результаты анализов с точками отбора проб. Сохраните отчёт в HTML или выгрузите данные опыта в ZIP.": "Select a project and season, check the plots on the map and match test results to sampling points. Save an HTML report or export trial data as a ZIP file.",
+  "Для запуска нужен Microsoft Visual C++ Redistributable x64. Распакуйте поставку в папку с правом записи и запустите": "Microsoft Visual C++ Redistributable x64 is required. Extract the package to a writable folder and run",
+  "Функциональные характеристики": "Features",
+  "Установка и эксплуатация": "Installation and use",
+  "Стоимость простой (неисключительной) лицензии CCA": "CCA non-exclusive license price",
+  "Доработки согласуются и оплачиваются отдельно.": "Custom development is agreed and billed separately.",
+  "Руководства на русском языке": "Guides in Russian",
+  "Лицензирование и поддержка": "Licensing and support"
 }

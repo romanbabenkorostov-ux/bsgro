@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 pageId: "technology-map"
-pageTitle: "Программа для работы с данными полевых опытов – БСГРО"
+pageTitle: "Цифровая тень агроэксперимента — CCA | БСГРО"
 pageDescription: "Полевые исследования и разработка технологических карт. Как связать погоду, влагу и питание с развитием растений и оценить доход с гектара за севооборот."
 footerGroup: "agro"
 permalink: "/technology-map/"
@@ -11,11 +11,12 @@ permalink: "/technology-map/"
   <div class="container position-relative">
     <div class="row align-items-center g-5">
       <div class="col-lg-7">
-        <p class="fw-bold small text-uppercase" style="color:#c6ee9b;letter-spacing:.1em">Программа для работы с данными полевых опытов</p>
+        <p class="fw-bold small text-uppercase" style="color:#c6ee9b;letter-spacing:.1em">Цифровая тень агроэксперимента</p>
         <h1>Урожай измерили. Как получился этот результат?</h1>
         <p class="lead">Программа собирает по каждой делянке все доступные замеры и выстраивает их во времени. Рядом с полевыми работами видны погода, состояние почвы, развитие растений и затраты. Агроном может вернуться к любому этапу и проверить своё объяснение результата.</p>
         <a class="btn btn-hero" href="#observations">Посмотреть пример разбора</a>
-        <a class="d-inline-block py-3 px-3 text-white fw-bold" href="#price">Стоимость и доработка</a>
+        <a class="d-inline-block py-3 px-3 text-white fw-bold" href="#documentation">Документация</a>
+        <a class="d-inline-block py-3 px-3 text-white fw-bold" href="#price">Лицензия и цена</a>
         <p class="mt-3 mb-0 fw-bold" style="color:#c6ee9b">Программа работает на вашем компьютере. База опытов остаётся в хозяйстве.</p>
       </div>
       <div class="col-lg-5">
@@ -44,6 +45,32 @@ permalink: "/technology-map/"
           <a class="fw-bold text-success" href="/mission/">Посмотреть программу поездки в Аргентину и Чили →</a>
         </div>
       </aside>
+    </div>
+  </div>
+</section>
+<section id="documentation" class="bg-white" aria-labelledby="cca-heading" style="scroll-margin-top:6rem">
+  <div class="container">
+    <p class="fw-bold text-success mb-2">CCA 1.0.0-rc16 · Windows 10 / 11 x64</p>
+    <h2 class="section-title mb-4" id="cca-heading">Цифровая тень агроэксперимента: настольное приложение сопровождения агроопытов</h2>
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <h3 class="h5">Как работать с программой</h3>
+        <p>Выберите проект и сезон, проверьте делянки на карте и сопоставьте результаты анализов с точками отбора проб. Сохраните отчёт в HTML или выгрузите данные опыта в ZIP.</p>
+        <p>Для запуска нужен Microsoft Visual C++ Redistributable x64. Распакуйте поставку в папку с правом записи и запустите <code>app\CCA-YuFU.exe</code>.</p>
+        <p class="fw-bold mb-2">Руководства на русском языке</p>
+        <ul class="mb-0">
+          <li class="mb-2"><a class="fw-bold text-success" href="/assets/cca/cca-functions.docx" download>Функциональные характеристики <span>(DOCX)</span></a></li>
+          <li><a class="fw-bold text-success" href="/assets/cca/cca-guide.docx" download>Установка и эксплуатация <span>(DOCX)</span></a></li>
+        </ul>
+      </div>
+      <div class="col-lg-5">
+        <div class="p-4 rounded-4 border-start border-4 border-success bg-light">
+          <h3 class="h5">Лицензирование и поддержка</h3>
+          <p>Правообладатель — Бабенко Роман Владимирович.</p>
+          <p><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
+          <a class="btn btn-success fw-bold" href="#price">Лицензия и цена</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -155,7 +182,7 @@ permalink: "/technology-map/"
     </div>
   </div>
 </section>
-<section id="price" style="background:#092b42;color:white">
+<section id="price" style="scroll-margin-top:6rem;background:#092b42;color:white">
   <div class="container">
     <div class="row g-4 align-items-center">
       <div class="col-lg-7">
@@ -166,8 +193,9 @@ permalink: "/technology-map/"
         <p class="mb-0">По вашей команде программа обращается к внешним сервисам за погодой, спутниковыми снимками и картами.</p>
       </div>
       <div class="col-lg-5">
+        <h3 class="h5">Стоимость простой (неисключительной) лицензии CCA</h3>
         <strong class="d-block display-5 fw-bold" style="color:#c6ee9b">1 500 000 ₽</strong>
-        <p>В стоимость входят лицензия на настольную программу для Windows 10 и 11 и доработка под согласованные требования заказчика. <strong>Платы за облачный доступ к своей базе нет.</strong></p>
+        <p>Доработки согласуются и оплачиваются отдельно. <strong>Платы за облачный доступ к своей базе нет.</strong></p>
         <a class="btn btn-light fw-bold p-3" href="mailto:{{ site.contact.email }}?subject=BSGRO%20%E2%80%93%20%D1%82%D0%B5%D1%85%D0%BA%D0%B0%D1%80%D1%82%D0%B0">Обсудить задачу</a>
         <a class="d-block text-white mt-3" href="tel:{{ site.contact.phoneFmt }}">{{ site.contact.name }}, {{ site.contact.phone }}</a>
       </div>
